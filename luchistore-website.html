@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuchiStore - Toko Script & System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .payment-info {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            animation: fadeIn 1s ease;
+        }
+
+        .payment-info h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .payment-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .products-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            background: rgba(255,255,255,0.95);
+            color: #667eea;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: slideInLeft 0.8s ease;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+        }
+
+        .product-name {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .product-price {
+            font-size: 1.5em;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .free-badge {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-buy {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-buy:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-free {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .btn-free:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(17, 153, 142, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 50px;
+            padding: 20px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛍️ LuchiStore</h1>
+            <p>Toko Script & System Premium untuk Game Anda</p>
+        </header>
+
+        <div class="payment-info">
+            <h3>💳 Metode Pembayaran</h3>
+            <p>Kami hanya menerima pembayaran melalui e-wallet untuk kemudahan transaksi Anda</p>
+            <div class="payment-methods">
+                <span class="payment-badge">DANA</span>
+                <span class="payment-badge">OVO</span>
+                <span class="payment-badge">GOPAY</span>
+            </div>
+        </div>
+
+        <div class="products-section">
+            <h2 class="section-title">💎 Produk Berbayar</h2>
+            <div class="products-grid" id="paidProducts"></div>
+        </div>
+
+        <div class="products-section">
+            <h2 class="section-title">🎁 Produk Gratis</h2>
+            <div class="products-grid" id="freeProducts"></div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 LuchiStore. All Rights Reserved.</p>
+            <p>Hubungi kami: 082125893602</p>
+        </footer>
+    </div>
+
+    <script>
+        const paidProducts = [
+            { name: "PANEL ADMIN", price: "Rp 20.000" },
+            { name: "CHECKPOINT ELEGANT", price: "Rp 10.000" },
+            { name: "LEADERBOARD ELEGANT", price: "Rp 5.000" },
+            { name: "AVATAR SYSTEM", price: "Rp 30.000" },
+            { name: "AURA SHOP", price: "Rp 15.000" },
+            { name: "GAMEPASS SHOP", price: "Rp 30.000" },
+            { name: "FISH SYSTEM", price: "Rp 50.000" },
+            { name: "MOUNT KIT", price: "Rp 15.000" }
+        ];
+
+        const freeProducts = [
+            { name: "MUSIC PLAYER" },
+            { name: "CHECKPOINT" },
+            { name: "CARRY LIMIT 4" },
+            { name: "GLOWSTICK SPEED" }
+        ];
+
+        function buyProduct(productName, price) {
+            const message = `Halo, saya ingin membeli *${productName}* dengan harga *${price}*. Saya akan melakukan pembayaran melalui e-wallet (DANA/OVO/GOPAY).`;
+            const whatsappUrl = `https://wa.me/6282125893602?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        function claimFree(productName) {
+            const channelUrl = 'https://whatsapp.com/channel/0029Vb6zODgF6sn7iXJdQO2O';
+            alert(`Untuk mengklaim ${productName} GRATIS, Anda akan diarahkan ke channel WhatsApp kami. Silakan bergabung dengan channel untuk mendapatkan produk gratis!`);
+            window.open(channelUrl, '_blank');
+        }
+
+        const paidContainer = document.getElementById('paidProducts');
+        paidProducts.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <div class="product-name">${product.name}</div>
+                <div class="product-price">${product.price}</div>
+                <button class="btn btn-buy" onclick="buyProduct('${product.name}', '${product.price}')">
+                    Beli Sekarang
+                </button>
+            `;
+            paidContainer.appendChild(card);
+        });
+
+        const freeContainer = document.getElementById('freeProducts');
+        freeProducts.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <div class="product-name">${product.name}</div>
+                <span class="free-badge">GRATIS</span>
+                <button class="btn btn-free" onclick="claimFree('${product.name}')">
+                    Klaim Gratis
+                </button>
+            `;
+            freeContainer.appendChild(card);
+        });
+    </script>
+</body>
+</html>
